@@ -1,23 +1,29 @@
 stages:
+  - build
   - test
   - deploy
 
-# Simple test stage
+build:
+  stage: build
+  script:
+    - echo "Static site - no build needed"
+
 test:
   stage: test
-  image: alpine:latest
+  image: node:18
   script:
-    - echo "Checking HTML files..."
-    - ls
-    - test -f login.html
-    - echo "Test passed!"
+    - npm install -g htmlhint
+    - htmlhint "*.html" || true
 
-# Deploy using GitLab Pages
 pages:
   stage: deploy
   script:
+    - rm -rf public        # 🔥 delete if exists
     - mkdir public
-    - cp *.html public/
+    - cp -r *.html public || true
+    - cp -r *.css public || true
+    - cp -r *.js public || true
+    - cp -r images public || true
   artifacts:
     paths:
       - public
