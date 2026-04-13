@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Selection</title>
+    <script>
+        function calculateTotal() {
+            let total = 0;
+
+            // Book prices
+            const prices = {
+                book1: 100,
+                book2: 200,
+                book3: 300
+            };
+
+            // Get quantities
+            let q1 = document.getElementById("q1").value ||** 0;
+            let q2 = document.getElementById("q2").value || 0;
+            let q3 = document.getElementById("q3").value || 0;
+
+            // Check if selected
+            if (document.getElementById("b1").checked) {
+                total += prices.book1 * q1;
+            }
+            if (document.getElementById("b2").checked) {
+                total += prices.book2 * q2;
+            }
+            if (document.getElementById("b3").checked) {
+                total += prices.book3 * q3;
+            }
+
+            document.getElementById("total").innerText = "Total Price: ₹" + total;
+        }
+    </script>
+</head>
+<body>
+
+    <h2>Select Books</h2>
+
+    <form>
+        <input type="checkbox" id="b1" onclick="calculateTotal()"> Book 1 (₹100)
+        Quantity: <input type="number" id="q1" value="0" onchange="calculateTotal()"><br><br>
+
+        <input type="checkbox" id="b2" onclick="calculateTotal()"> Book 2 (₹200)
+        Quantity: <input type="number" id="q2" value="0" onchange="calculateTotal()"><br><br>
+
+        <input type="checkbox" id="b3" onclick="calculateTotal()"> Book 3 (₹300)
+        Quantity: <input type="number" id="q3" value="0" onchange="calculateTotal()"><br><br>
+    </form>
+
+    <h3 id="total">Total Price: ₹0</h3>
+
+</body>
+</html>

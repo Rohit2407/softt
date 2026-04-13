@@ -1,0 +1,25 @@
+stages:
+  - test
+  - deploy
+
+# Simple test stage
+test:
+  stage: test
+  image: alpine:latest
+  script:
+    - echo "Checking HTML files..."
+    - ls
+    - test -f login.html
+    - echo "Test passed!"
+
+# Deploy using GitLab Pages
+pages:
+  stage: deploy
+  script:
+    - mkdir public
+    - cp *.html public/
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
