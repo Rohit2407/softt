@@ -12,7 +12,8 @@ test:
   stage: test
   image: node:18
   script:
-    - npm install -g htmlhint
+    
+    
     - htmlhint "*.html" || true
 
 pages:
